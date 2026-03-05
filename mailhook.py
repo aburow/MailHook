@@ -118,7 +118,7 @@ def decode_mime(value: str | None) -> str:
         return ""
     try:
         return str(make_header(decode_header(value)))
-    except Exception:
+    except (email.errors.HeaderParseError, UnicodeError, ValueError):
         return value
 
 
@@ -335,7 +335,7 @@ def parse_date_header(value: str | None) -> str:
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=dt.timezone.utc)
         return parsed.astimezone(dt.timezone.utc).isoformat()
-    except Exception:
+    except (TypeError, ValueError, IndexError, OverflowError):
         return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
@@ -526,7 +526,7 @@ def handle_filter(args: argparse.Namespace) -> int:
 
     try:
         msg = email.message_from_bytes(raw_bytes, policy=email.policy.default)
-    except Exception as exc:
+    except (email.errors.MessageError, TypeError, ValueError) as exc:
         print(f"Unable to parse message: {exc}", file=sys.stderr)
         return 75
 
