@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Anthony Burow <https://github.com/aburow>
+
+# Route outbound mail through a local pipe filter first.
+content_filter = phpipamhook:
+
+# Avoid local recipient rewriting surprises when the filter reinjects externally.
+receive_override_options = no_address_mappings

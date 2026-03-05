@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Anthony Burow <https://github.com/aburow>
+
+[Unit]
+Description=MailHook review UI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mailhook
+Group=mailhook
+EnvironmentFile=/etc/mailhook/mailhook.env
+WorkingDirectory=/opt/mailhook
+ExecStart=/opt/mailhook/.venv/bin/python /opt/mailhook/mailhook.py ui --bind 127.0.0.1 --port 8010
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
